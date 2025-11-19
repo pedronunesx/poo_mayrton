@@ -10,11 +10,11 @@ public class Aplicacao {
 
         String nome, categoria, validade;
         double preco;
-        int quantidade, busca;
+        int quantidade, busca, status;
         Produto produto;
 
         while (opcao != 0){
-            opcao = Integer.parseInt(JOptionPane.showInputDialog(null, "Menu\n 1 - adicionar produto\n 2 - buscar produto\n 3 - listar produtos\n 0 - sair"));
+            opcao = Integer.parseInt(JOptionPane.showInputDialog(null, "Menu\n 1 - adicionar produto\n 2 - buscar produto\n 3 - listar produtos\n 4 - atualizar produto\n 5 - remover produto\n 6 - adicionar no carrinho\n 7 - exibir compra\n 0 - sair"));
             switch (opcao){
                 case 1:
                     nome = JOptionPane.showInputDialog(null,"Digite o nome do produto");
@@ -36,6 +36,47 @@ public class Aplicacao {
                     break;
                 case 3:
                     JOptionPane.showMessageDialog(null, "Lista de produtos\n" + gerenciamento.listarProdutos());
+                    break;
+                case 4:
+                    busca = Integer.parseInt(JOptionPane.showInputDialog(null, "Digite o código do produto desejado: "));
+                    produto = gerenciamento.buscarProduto(busca);
+                    if(produto != null){
+                        nome = JOptionPane.showInputDialog(null,"Digite o nome do produto");
+                        categoria = JOptionPane.showInputDialog(null,"Digite o nome da categoria");
+                        preco = Double.parseDouble(JOptionPane.showInputDialog(null, "Digite o valor do produto"));
+                        validade = JOptionPane.showInputDialog(null, "Digite a validade do produto");
+                        quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Digite a quantidade do produto"));
+                        gerenciamento.atualizarProduto(busca, nome, categoria, preco, validade, quantidade);
+                    }else {
+                        JOptionPane.showMessageDialog(null, "Produto não encontrado!");
+                    }
+                case 5:
+                    busca = Integer.parseInt(JOptionPane.showInputDialog(null, "Digite o código do produto que será removido: "));
+                    produto = gerenciamento.buscarProduto(busca);
+                    if(produto != null){
+                        gerenciamento.removerProduto(busca);
+                    }else {
+                        JOptionPane.showMessageDialog(null, "Produto não encontrado!");
+                    }
+                    break;
+                case 6:
+                    busca = Integer.parseInt(JOptionPane.showInputDialog(null, "Digite o código do produto"));
+                    quantidade = Integer.parseInt(JOptionPane.showInputDialog(null, "Digite a quantidade do produto"));
+                    status = gerenciamento.adicionarCarrinho(busca, quantidade);
+                    if(status == 1){
+                        JOptionPane.showMessageDialog(null, "Produto adicionado no carrinho com sucesso! \n");
+                    }
+                    else {
+                        if (status == 2){
+                            JOptionPane.showMessageDialog(null, "Produto não encontrado! \n");
+                        }
+                        else {
+                            JOptionPane.showMessageDialog(null, "Quantidade é superior do valor no estoque! \n");
+                        }
+                    }
+                    break;
+                case 7:
+                    JOptionPane.showMessageDialog(null, gerenciamento.exibirCompra());
                 default:
                     break;
             }

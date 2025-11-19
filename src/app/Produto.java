@@ -70,4 +70,3 @@ public class Produto {
         return "Id: " + this.id + " Nome: " + this.nome + " Categoria: " + this.categoria + " Preco: " + this.preco + " Validade: " + this.validade + " Quantidade: " + this.quantidade;
     }
 }
-
